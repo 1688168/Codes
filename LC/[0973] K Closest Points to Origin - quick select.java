@@ -1,32 +1,73 @@
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.concurrent.ThreadLocalRandom;
 
 class Solution {
-    public int[][] kClosest(int[][] points, int k) {
-        quickSelect(points, 0, points.length - 1, k - 1);
-        return Arrays.copyOf(points, k);
+    private static class DistPoint {
+        long distance;
+        int[] point;
+
+        DistPoint(int[] point) {
+            this.distance = (long) point[0] * point[0]
+                          + (long) point[1] * point[1];
+            this.point = point;
+        }
     }
 
-    private void quickSelect(int[][] points, int st, int ed, int target) {
-        if (st >= ed) {
-            return;
+    public int[][] kClosest(int[][] points, int k) {
+        ArrayList<DistPoint> distPoints = new ArrayList<>();
+
+        for (int[] point : points) {
+            distPoints.add(new DistPoint(point));
+        }
+
+        long kth = quickSelect(
+            distPoints, 0, distPoints.size() - 1, k - 1
+        );
+
+        ArrayList<int[]> result = new ArrayList<>();
+        ArrayList<int[]> ties = new ArrayList<>();
+
+        // Collect closer points and boundary ties in one pass.
+        for (DistPoint entry : distPoints) {
+            if (entry.distance < kth) {
+                result.add(entry.point);
+            } else if (entry.distance == kth) {
+                ties.add(entry.point);
+            }
+        }
+
+        int needed = k - result.size();
+        result.addAll(ties.subList(0, needed));
+
+        return result.toArray(new int[0][]);
+    }
+
+    private long quickSelect(
+        ArrayList<DistPoint> distPoints,
+        int st,
+        int ed,
+        int target
+    ) {
+        if (st == ed) {
+            return distPoints.get(st).distance;
         }
 
         int pivotIndex = ThreadLocalRandom.current().nextInt(st, ed + 1);
-        long pivot = distanceSquared(points[pivotIndex]);
+        long pivot = distPoints.get(pivotIndex).distance;
 
         int ii = st, jj = st, kk = ed;
 
         while (jj <= kk) {
-            long distance = distanceSquared(points[jj]);
+            long distance = distPoints.get(jj).distance;
 
             if (distance > pivot) {
-                swap(points, jj, kk);
+                Collections.swap(distPoints, jj, kk);
                 kk--;
             } else if (distance == pivot) {
                 jj++;
             } else {
-                swap(points, ii, jj);
+                Collections.swap(distPoints, ii, jj);
                 ii++;
                 jj++;
             }
@@ -37,21 +78,11 @@ class Solution {
         // [jj, ed + 1) distances > pivot
 
         if (target < ii) {
-            quickSelect(points, st, ii - 1, target);
-        } else if (target >= jj) {
-            quickSelect(points, jj, ed, target);
+            return quickSelect(distPoints, st, ii - 1, target);
+        } else if (target < jj) {
+            return pivot;
+        } else {
+            return quickSelect(distPoints, jj, ed, target);
         }
-        // Otherwise, target is inside the equal partition: done.
-    }
-
-    private long distanceSquared(int[] point) {
-        return (long) point[0] * point[0]
-             + (long) point[1] * point[1];
-    }
-
-    private void swap(int[][] points, int i, int j) {
-        int[] temp = points[i];
-        points[i] = points[j];
-        points[j] = temp;
     }
 }
