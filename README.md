@@ -337,6 +337,12 @@
 [[Video]]() -
 [`BITwise Manipulation`]
 
+[[0138] - <span style="color:yellow">M</span> - Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) -
+[[Python]]()
+[[CPP]]() -
+[[Video]]() -
+[`LinkedList`][`Hash Table`]
+
 [[0139] - <span style="color:yellow">M</span> - Word Break](https://leetcode.com/problems/word-break/description/) -
 [[Python]](https://github.com/1688168/Leetcode/blob/main/LC/%5B0139%5D%20Word%20Break_trie.py)
 [[CPP]](https://github.com/wisdompeak/LeetCode/tree/master/Trie/139.Word-Break) -
