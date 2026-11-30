@@ -884,7 +884,7 @@ int mx_sz = *(std::max_element(dp.begin(), dp.end()));
 [[0425] - <span style="color:red">H</span> - Word Squares](https://leetcode.com/problems/word-squares/) -
 [[Python]]()
 [[CPP]]() -
-[[Video]]() -
+[[Video]](https://www.bilibili.com/en/video/BV1dV411E7hk/?vd_source=c1f78303f3760ca1601e9654954004a6) -
 [`DFS`][`Trie`]
 
 [[0432] - <span style="color:red">H</span> - All O`one Data Structure](https://leetcode.com/problems/all-oone-data-structure/description/) - 
