@@ -1,5 +1,5 @@
 class Solution {
-    int n;
+      int n;
     vector<vector<string>> rets;
     unordered_map<string, vector<string>> Map;
 public:
