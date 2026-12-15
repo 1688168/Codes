@@ -1,5 +1,5 @@
 class Solution {
-      int n;
+    int n;
     vector<vector<string>> rets;
     unordered_map<string, vector<string>> Map;
 public:
@@ -18,6 +18,7 @@ public:
     void dfs(int row, vector<string> & square, vector<string> & words){
         if(row == n){
             rets.push_back(square);
+            return;
         }
         string prefix;
         for(int ii=0; ii<row; ++ii){
